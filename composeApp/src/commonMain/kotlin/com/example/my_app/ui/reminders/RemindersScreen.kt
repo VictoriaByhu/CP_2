@@ -13,6 +13,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
 fun RemindersScreen(
@@ -48,6 +49,13 @@ private fun ContentView() {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Text("Hello World!")
+        Text("")
     }
 }
+
+@Preview(showBackground = true)
+@Composable
+private fun RemindersViewPreview() {
+    RemindersScreen {}
+}
+
