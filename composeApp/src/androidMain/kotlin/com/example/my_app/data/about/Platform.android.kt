@@ -1,4 +1,4 @@
-package com.example.my_app.data.about  // ← був com.example.my_app
+package com.example.my_app.data.about
 
 import android.content.res.Resources
 import android.os.Build

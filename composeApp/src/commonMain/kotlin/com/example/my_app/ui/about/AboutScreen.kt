@@ -21,6 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.koin.compose.viewmodel.koinViewModel
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 
 @Composable
 internal fun AboutScreen(
@@ -58,8 +61,23 @@ private fun AboutContent(viewModel: AboutViewModel) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
     ) {
-        items(state) { row ->
+        items(state.platformInfo) { row ->
             RowView(title = row.first, subtitle = row.second)
+        }
+        item {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth().padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "Visited ${state.visitedCount} times."
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "Last time visited at ${state.visitedDate}."
+                )
+            }
         }
     }
 }
