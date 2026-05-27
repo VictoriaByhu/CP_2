@@ -8,7 +8,7 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.composeHotReload)
-    alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.sqlDelight)
 }
 
 kotlin {
@@ -42,6 +42,7 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(libs.koin.android)
+            implementation(libs.sqldelight.android)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -64,6 +65,7 @@ kotlin {
             implementation(libs.multiplatform.settings.serialization)
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.multiplatform.settings.coroutines)
+            implementation(libs.sqldelight.coroutines)
 
         }
         commonTest.dependencies {
@@ -74,7 +76,15 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutinesSwing)
             implementation(libs.compose.uiToolingPreview)
+            implementation(libs.sqldelight.jvm)
+        }
+    }
+}
 
+sqldelight {
+    databases {
+        create("Organise") {
+            packageName.set("com.example.my_app")
         }
     }
 }

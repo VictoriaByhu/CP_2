@@ -1,4 +1,4 @@
-package com.example.my_app.data.about.common.preferences
+package com.example.my_app.data.common.preferences
 
 enum class PreferenceKey {
     ABOUT_VISITED_COUNT,

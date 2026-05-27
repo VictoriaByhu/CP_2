@@ -3,7 +3,7 @@ package com.example.my_app.data.about
 import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.flow.Flow
-import com.example.my_app.data.about.common.preferences.Preferences
+import com.example.my_app.data.common.preferences.Preferences
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
